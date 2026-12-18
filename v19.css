@@ -185,3 +185,10 @@
 
 /* Education: 2 rows — top degree full width, the next two side by side */
 .v16-education-grid>.v16-degree:first-child:nth-last-child(2n+1){grid-column:1/-1}
+/* Education cards: same look as the certification cards below (logo left, centred) */
+.v13-facts .v16-degree{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:10px;row-gap:1px;align-items:center;align-content:center;padding:9px 10px;border-radius:8px;background:#f8fbfa;border-color:#d7e4e6}
+.v13-facts .v16-degree-body{display:contents}
+.v13-facts .v16-degree-logo{grid-column:1;grid-row:1/3;align-self:center;width:32px;height:32px;flex:none}
+.v13-facts .v16-degree-title{grid-column:2;grid-row:1;margin:0;font-size:9.5px;line-height:1.3;text-transform:uppercase;letter-spacing:.05em}
+.v13-facts .v16-degree-info{grid-column:2;grid-row:2;gap:1px}
+@media(max-width:700px){.v13-facts .v16-degree{align-content:start;align-items:start}.v13-facts .v16-degree-logo{margin-top:2px}}
