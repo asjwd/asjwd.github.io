@@ -182,3 +182,6 @@
 .v28-cert-card span{min-width:0;overflow-wrap:anywhere;word-break:normal}
 .v28-cert-card strong,.v28-cert-card small{white-space:normal;overflow-wrap:anywhere;line-height:1.4}
 @media(max-width:680px){.v28-certifications{grid-template-columns:1fr!important}.v28-cert-card{padding:10px 12px}}
+
+/* Education: 2 rows — top degree full width, the next two side by side */
+.v16-education-grid>.v16-degree:first-child:nth-last-child(2n+1){grid-column:1/-1}

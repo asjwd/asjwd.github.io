@@ -79,7 +79,7 @@ function pm24ApplyBranding(profile){
 function renderEducation(profile){
  const root=document.getElementById('education-grid');if(!root)return;
  const education=profile.education||{};
- const degrees=[['bachelor','degreeBachelor'],['master','degreeMaster'],['doctorate','degreeDoctorate']];
+ const degrees=[['doctorate','degreeDoctorate'],['master','degreeMaster'],['bachelor','degreeBachelor']];
  const filled=degrees.filter(([key])=>{
    const d=education[key]||{};return !!String(d.institution||d.major||d.year||'').trim();
  });
@@ -92,7 +92,7 @@ function renderEducation(profile){
   </button>`;
  }).join('');
  root.closest('.v16-education').hidden=!filled.length;
- root.style.gridTemplateColumns=filled.length===1?'minmax(0,1fr)':filled.length===2?'repeat(2,minmax(0,1fr))':'';
+ root.style.gridTemplateColumns=filled.length===1?'minmax(0,1fr)':'repeat(2,minmax(0,1fr))';
  root.querySelectorAll('[data-degree]').forEach(el=>el.addEventListener('click',()=>openEducation(el.dataset.degree)));
 }
 // V28 — compact certificates immediately below education, without a section title.
