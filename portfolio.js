@@ -558,7 +558,7 @@ document.querySelectorAll('[data-tool-close]').forEach(n=>n.addEventListener('cl
 document.getElementById('toolRequestForm').addEventListener('submit',submitToolRequest);
 document.querySelectorAll('[data-close],[data-contact-close]').forEach(n=>n.addEventListener('click',closeAll));document.querySelectorAll('[data-contact-close]').forEach(n=>n.addEventListener('click',v34ClearMailHash));document.addEventListener('keydown',e=>{if(e.key==='Escape')v34ClearMailHash();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{currentLanguage=b.dataset.lang;try{localStorage.setItem('portfolioLangV7',currentLanguage)}catch(e){};if(portfolioData)renderPortfolio(portfolioData)}));
-try{if(localStorage.getItem('portfolioLangV7')==='en')currentLanguage='en';}catch(e){}
+try{if(localStorage.getItem('portfolioLangV7')==='en')currentLanguage='en';}catch(e){}if(/^#(?:mail-?me|kirim-pesan|contact-form)$/i.test(location.hash||''))currentLanguage='en'; // V35: Mail Me link opens in English
 document.getElementById('navToggle').addEventListener('click',()=>document.querySelector('.topnav').classList.toggle('open'));
 document.getElementById('slidePrev').addEventListener('click',()=>{changeSlide(slideAt-1);resetSlideTimer()});document.getElementById('slideNext').addEventListener('click',()=>{changeSlide(slideAt+1);resetSlideTimer()});
 document.getElementById('contactForm').addEventListener('submit',submitContactSamePage);document.querySelectorAll('#contactForm input[name=contactVia]').forEach(r=>r.addEventListener('change',v32SyncContactVia));v32SyncContactVia();
