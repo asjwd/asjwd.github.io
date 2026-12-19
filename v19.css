@@ -197,3 +197,4 @@
 .v13-facts .v16-degree.v31-compact .v16-degree-title{margin:0;text-align:center}
 .v13-facts .v16-degree.v31-compact .v16-degree-logo{width:34px;height:34px}
 @media(max-width:700px){.v13-facts .v16-education-grid{--v31-compact-w:68px}.v13-facts .v16-degree.v31-compact{padding:8px 4px;gap:6px}.v13-facts .v16-degree.v31-compact .v16-degree-logo{width:28px;height:28px;margin:0}}
+@media(max-width:760px){.v13-about-lower .v13-slideshow{order:-1}}
