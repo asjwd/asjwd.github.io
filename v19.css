@@ -210,3 +210,8 @@
 .contact-modal-card .v32-wa-group{display:flex;flex-direction:column;gap:7px}
 .contact-modal-card .v32-wa-group[hidden]{display:none}
 .contact-modal-card .v32-wa-group small{font-size:11px;color:#6d8086;margin:-6px 0 6px}
+.contact-modal-card .v33-opt{font-weight:500;color:#7a8f96}
+.contact-modal-card .v33-wa-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.contact-modal-card .v33-wa-row select{width:100%;min-width:0;border:1px solid #d3e2e4;background:#fff;border-radius:8px;padding:11px 10px;font:inherit;font-size:14px;color:#193747;margin-bottom:8px;outline:none}
+.contact-modal-card .v33-wa-row select:focus{border-color:#248e82}
+@media(max-width:480px){.contact-modal-card .v33-wa-row{grid-template-columns:1fr;gap:0}}
