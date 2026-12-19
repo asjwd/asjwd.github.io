@@ -215,3 +215,5 @@
 .contact-modal-card .v33-wa-row select{width:100%;min-width:0;border:1px solid #d3e2e4;background:#fff;border-radius:8px;padding:11px 10px;font:inherit;font-size:14px;color:#193747;margin-bottom:8px;outline:none}
 .contact-modal-card .v33-wa-row select:focus{border-color:#248e82}
 @media(max-width:480px){.contact-modal-card .v33-wa-row{grid-template-columns:1fr;gap:0}}
+.contact-modal-card .v32-wa-group .v35-wa-preview{margin:-4px 0 4px;font-size:12px;font-weight:600;color:#15605d}
+.contact-modal-card .v32-contact-via{margin-top:4px}
