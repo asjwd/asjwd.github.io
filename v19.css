@@ -184,7 +184,6 @@
 @media(max-width:680px){.v28-certifications{grid-template-columns:1fr!important}.v28-cert-card{padding:10px 12px}}
 
 /* Education: 2 rows — top degree full width, the next two side by side */
-.v16-education-grid>.v16-degree:first-child:nth-last-child(2n+1){grid-column:1/-1}
 /* Education cards: same look as the certification cards below (logo left, centred) */
 .v13-facts .v16-degree{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:10px;row-gap:1px;align-items:center;align-content:center;padding:9px 10px;border-radius:8px;background:#f8fbfa;border-color:#d7e4e6}
 .v13-facts .v16-degree-body{display:contents}
@@ -193,3 +192,8 @@
 .v13-facts .v16-degree-info{grid-column:2;grid-row:2;gap:1px}
 @media(max-width:700px){.v13-facts .v16-degree{align-content:start;align-items:start}.v13-facts .v16-degree-logo{margin-top:2px}}
 @media(max-width:700px){.v13-facts .v16-degree-info strong{display:none}}
+/* Education in one row: highest degree in full, the others as compact logo cards */
+.v13-facts .v16-degree.v31-compact{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:9px 6px;text-align:center}
+.v13-facts .v16-degree.v31-compact .v16-degree-title{margin:0;text-align:center}
+.v13-facts .v16-degree.v31-compact .v16-degree-logo{width:34px;height:34px}
+@media(max-width:700px){.v13-facts .v16-education-grid{--v31-compact-w:68px}.v13-facts .v16-degree.v31-compact{padding:8px 4px;gap:6px}.v13-facts .v16-degree.v31-compact .v16-degree-logo{width:28px;height:28px;margin:0}}

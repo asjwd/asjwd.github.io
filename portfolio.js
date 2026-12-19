@@ -86,16 +86,19 @@ function renderEducation(profile){
  const filled=degrees.filter(([key])=>{
    const d=education[key]||{};return !!String(d.institution||d.major||d.year||d.degree||'').trim()||d.ongoing===true;
  });
- root.innerHTML=filled.map(([key,label])=>{
+ root.innerHTML=filled.map(([key,label],idx)=>{
   const d=education[key]||{},logo=SITE.safeURL(d.logo||'');
+  if(idx>0)return `<button type="button" class="v16-degree v17-degree v31-compact" data-degree="${esc(key)}" aria-label="${esc(t(label))}: ${esc(d.institution||'')}" title="${esc(d.institution||'')}">
+    <div class="v16-degree-title">${esc(t(label))}</div>${logo?`<img class="v16-degree-logo" src="${esc(logo)}" alt="" loading="lazy" decoding="async">`:''}
+  </button>`;
   const major=currentLanguage==='en'?(d.majorEn||d.major||''):(d.major||'');
   return `<button type="button" class="v16-degree v17-degree" data-degree="${esc(key)}" aria-label="${esc(t(label))}: ${esc(d.institution||'')}">
-    <div class="v16-degree-title">${esc(eduLabel(label,d))}</div><div class="v16-degree-body">${logo?`<img class="v16-degree-logo" src="${esc(logo)}" alt="" loading="lazy" decoding="async">`:''}
+    <div class="v16-degree-title">${esc(t(label))}</div><div class="v16-degree-body">${logo?`<img class="v16-degree-logo" src="${esc(logo)}" alt="" loading="lazy" decoding="async">`:''}
     <div class="v16-degree-info"><strong>${esc(d.institution||'')}</strong><span>${esc(major)}</span>${eduYearText(d)?`<small>${esc(eduYearText(d))}</small>`:''}</div></div>
   </button>`;
  }).join('');
  root.closest('.v16-education').hidden=!filled.length;
- root.style.gridTemplateColumns=filled.length===1?'minmax(0,1fr)':'repeat(2,minmax(0,1fr))';
+ root.style.gridTemplateColumns=filled.length===1?'minmax(0,1fr)':'minmax(0,1fr) repeat('+(filled.length-1)+',var(--v31-compact-w,86px))';
  root.querySelectorAll('[data-degree]').forEach(el=>el.addEventListener('click',()=>openEducation(el.dataset.degree)));
 }
 // V28 — compact certificates immediately below education, without a section title.
