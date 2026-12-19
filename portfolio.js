@@ -448,6 +448,11 @@ function pm49SetupGoogleMail(p){
   window.google.accounts.id.renderButton(document.getElementById('pm49GoogleButton'),{theme:'outline',size:'medium',width:190,text:'signin_with',shape:'rectangular',locale:document.documentElement.lang==='en'?'en':'id'});
  }).catch(err=>{const stat=document.getElementById('pm49GoogleStatus');if(stat)pm54GoogleState('googleMailFailed');});
 }
+// V34: direct link to Mail Me, e.g. https://asjwd.github.io/#mail-me
+function v34IsMailHash(){return /^#(?:mail-?me|kirim-pesan|contact-form)$/i.test(location.hash||'');}
+function v34MailFromHash(){if(v34IsMailHash()&&portfolioData)openContact();}
+function v34ClearMailHash(){if(v34IsMailHash())history.replaceState(null,'',location.pathname+location.search);}
+window.addEventListener('hashchange',v34MailFromHash);
 function openContact(){
  const p=portfolioData.profile||{},modal=document.getElementById('contactModal'),form=document.getElementById('contactForm'),url=SITE.linkURL(p.contactFormUrl||'');
  modal.classList.remove('hidden');document.body.style.overflow='hidden';
@@ -551,10 +556,10 @@ window.addEventListener('message',function(event){
 });
 document.querySelectorAll('[data-tool-close]').forEach(n=>n.addEventListener('click',()=>{document.getElementById('toolRequestModal').classList.add('hidden');document.body.style.overflow='';}));
 document.getElementById('toolRequestForm').addEventListener('submit',submitToolRequest);
-document.querySelectorAll('[data-close],[data-contact-close]').forEach(n=>n.addEventListener('click',closeAll));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.querySelectorAll('[data-close],[data-contact-close]').forEach(n=>n.addEventListener('click',closeAll));document.querySelectorAll('[data-contact-close]').forEach(n=>n.addEventListener('click',v34ClearMailHash));document.addEventListener('keydown',e=>{if(e.key==='Escape')v34ClearMailHash();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{currentLanguage=b.dataset.lang;try{localStorage.setItem('portfolioLangV7',currentLanguage)}catch(e){};if(portfolioData)renderPortfolio(portfolioData)}));
 try{if(localStorage.getItem('portfolioLangV7')==='en')currentLanguage='en';}catch(e){}
 document.getElementById('navToggle').addEventListener('click',()=>document.querySelector('.topnav').classList.toggle('open'));
 document.getElementById('slidePrev').addEventListener('click',()=>{changeSlide(slideAt-1);resetSlideTimer()});document.getElementById('slideNext').addEventListener('click',()=>{changeSlide(slideAt+1);resetSlideTimer()});
 document.getElementById('contactForm').addEventListener('submit',submitContactSamePage);document.querySelectorAll('#contactForm input[name=contactVia]').forEach(r=>r.addEventListener('change',v32SyncContactVia));v32SyncContactVia();
-SITE.loadPortfolio().then(renderPortfolio).catch(e=>{document.querySelector('.page-content').innerHTML=`<div class="empty-card">Gagal memuat data website: ${SITE.escape(e.message)}</div>`});
+SITE.loadPortfolio().then(d=>{renderPortfolio(d);v34MailFromHash();}).catch(e=>{document.querySelector('.page-content').innerHTML=`<div class="empty-card">Gagal memuat data website: ${SITE.escape(e.message)}</div>`});
